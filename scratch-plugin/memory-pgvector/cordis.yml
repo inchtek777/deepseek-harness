@@ -1,0 +1,22 @@
+# Example overlay. Replace <ABSOLUTE_PATH> with the checkout path printed by
+# `pwd` at the repository root, then pass this file with:
+#   pnpm dsh web --patch ./scratch-plugin/memory-pgvector/cordis.yml
+- insert:
+    - id: memory-pgvector
+      name: '<ABSOLUTE_PATH>/scratch-plugin/memory-pgvector/src/index.ts'
+      config:
+        connectionString: !!js process.env.MEMORY_DATABASE_URL
+        tenantId: !!js process.env.DSH_TENANT_ID ?? 'default'
+        userIdSource: anonymous
+        table: dsh_memories
+        dimensions: 1024
+        embedding:
+          baseUrl: !!js process.env.MEMORY_EMBEDDING_BASE_URL ?? 'http://127.0.0.1:11434/v1'
+          model: !!js process.env.MEMORY_EMBEDDING_MODEL ?? 'bge-m3'
+          apiKeyEnv: MEMORY_EMBEDDING_API_KEY
+        autoRecallEnabled: true
+        autoRecallLimit: 3
+        autoRecallMinScore: 0.55
+        autoRecallMaxChars: 2000
+        toolLimit: 5
+        toolMinScore: 0.3

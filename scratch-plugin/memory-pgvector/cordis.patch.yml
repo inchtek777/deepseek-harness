@@ -1,0 +1,23 @@
+# Bundle layer: applied when a profile lists dsh-memory-pgvector. Once
+# installed with `dsh plugin add`, the settings card writes a user layer above
+# this one, so its values stay editable. A command-line `--patch` overlay
+# instead owns the row config and refuses form writes.
+- insert:
+    - id: memory-pgvector
+      name: dsh-memory-pgvector
+      config:
+        connectionString: !!js process.env.MEMORY_DATABASE_URL
+        tenantId: !!js process.env.DSH_TENANT_ID ?? 'default'
+        userIdSource: anonymous
+        table: dsh_memories
+        dimensions: 1024
+        embedding:
+          baseUrl: !!js process.env.MEMORY_EMBEDDING_BASE_URL ?? 'http://127.0.0.1:11434/v1'
+          model: !!js process.env.MEMORY_EMBEDDING_MODEL ?? 'bge-m3'
+          apiKeyEnv: MEMORY_EMBEDDING_API_KEY
+        autoRecallEnabled: true
+        autoRecallLimit: 3
+        autoRecallMinScore: 0.55
+        autoRecallMaxChars: 2000
+        toolLimit: 5
+        toolMinScore: 0.3
