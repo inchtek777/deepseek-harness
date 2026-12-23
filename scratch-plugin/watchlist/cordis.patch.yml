@@ -1,0 +1,21 @@
+# Bundle layer: inserts the watchlist Host row and serves its browser half.
+# Quote and search endpoints are deployment choices; point them at a licensed
+# provider in production instead of the public demo endpoints below.
+- insert:
+    - id: watchlist
+      name: dsh-watchlist
+      config:
+        routeBase: /plugins/watchlist
+        quoteFormat: tencent
+        searchUrl: https://searchapi.eastmoney.com/api/suggest/get
+        searchToken: D43BF722C8E33BDC906FB84D85E326E8
+        timeoutMs: 8000
+        cacheTtlMs: 5000
+        refreshMs: 15000
+        historyYears: 15
+        historyRetries: 2
+        fundamentalsRetries: 1
+        fundamentalsCacheTtlMs: 21600000
+        metricsRefreshMs: 300000
+        updateTime: '16:30'
+        timeZone: Asia/Shanghai
